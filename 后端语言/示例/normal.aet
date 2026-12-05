@@ -1,0 +1,13 @@
+# 标准正态：2000 次抽样，报告前四阶矩中的三个和分布形状。
+seed 7
+
+sample 2000 {
+  let x = normal(0, 1)
+  tally x
+}
+
+show mean
+show stddev
+show min
+show max
+show histogram(10)

@@ -1,0 +1,260 @@
+// Aether 终端浏览器 —— 默认界面
+//
+// 这是 AetherUI 文档，不是 Aether 程序。Aether 用 # 注释，AetherUI 用 //。
+// 所有数字尺寸的单位都是终端字符格：size 26 表示主方向 26 格，28% 表示父容器的 28%。
+// 浏览器解析这个文件，算出矩形，再把字符画到屏幕上；没有 HTML、CSS 或 JavaScript。
+
+aether-ui 1
+meta "Aether 浏览器" 104 36
+
+theme {
+  void     #06051a
+  void2    #0b0926
+  chrome   #14113a
+  chrome2  #0d0b28
+  panel    #0f0d2e
+  panel2   #151238
+  panel3   #1b1744
+  line     #2b255e
+  lineSoft #221d4c
+  star     #eeebff
+  muted    #8d87c9
+  dim      #625c9b
+  magenta  #ff3fbf
+  pink     #ff8ad9
+  violet   #8b5cf6
+  mint     #5ef2c2
+  amber    #ffc857
+  danger   #ff5470
+}
+
+// 顶部三行：标题、视图标签、地址与控制灯。
+chrome {
+  row size 1 pad 0 1 gap 2 bg chrome2 {
+    lights size auto
+    label text "AETHER" family mono font 11 color magenta size auto
+    label text "浏览器" family mono font 11 color star size auto
+    spacer size fill
+    label dyn winstate family mono font 9 color dim align right size auto
+  }
+  row size 1 pad 0 1 gap 1 bg chrome2 {
+    tabs size fill
+  }
+  row size 1 pad 0 1 gap 1 bg chrome {
+    nav text "←" action back
+    nav text "→" action forward
+    nav text "↻" action reload
+    label text " " size auto
+    address size fill
+    lamp size auto
+  }
+}
+
+// 视图一：工作台。左边是示例，中间是编辑器和输出，右边是分布图。
+sample view workbench title "工作台" {
+  row size fill pad 1 gap 1 {
+    column size 27 gap 1 {
+      frame size 11 bg panel border line radius 0 pad 1 {
+        column size fill gap 0 {
+          label text "实验" family mono font 10 color muted size auto
+          label text "-------" family mono font 10 color line size auto
+          list size fill
+        }
+      }
+      frame size fill bg panel border line pad 1 {
+        column size fill gap 0 {
+          label text "速查" family mono font 10 color muted size auto
+          label text "seed 42" family mono font 10 color dim size auto
+          label text "sample 1000 {" family mono font 10 color dim size auto
+          label text "  tally normal(0,1)" family mono font 10 color dim size auto
+          label text "}" family mono font 10 color dim size auto
+          label text "show mean" family mono font 10 color dim size auto
+          label text "show histogram(10)" family mono font 10 color dim size auto
+          spacer size 1
+          label text "bernoulli(p)" family mono font 10 color mint size auto
+          label text "uniform(lo, hi)" family mono font 10 color mint size auto
+          label text "normal(mu, sigma)" family mono font 10 color mint size auto
+          label text "exponential(l)" family mono font 10 color mint size auto
+          label text "choice([a, b, c])" family mono font 10 color mint size auto
+          spacer size fill
+          label text "Ctrl-R 运行" family mono font 9 color dim size auto
+        }
+      }
+    }
+    column size fill gap 1 {
+      frame size fill bg panel border line pad 1 {
+        column size fill gap 0 {
+          row size 1 gap 1 {
+            label text "程序" family mono font 10 color muted size fill
+            label dyn lines family mono font 9 color dim align right size auto
+          }
+          editor size fill
+          row size 1 gap 1 {
+            button text "▶ 运行" action run tone primary size 8
+            button text "清空" action clear size 6
+            label text "Ctrl-R" family mono font 9 color dim align right size fill
+          }
+        }
+      }
+      frame size 35% bg panel border line pad 1 {
+        column size fill gap 0 {
+          row size 1 gap 1 {
+            label text "输出" family mono font 10 color muted size fill
+            label dyn outputmeta family mono font 9 color dim align right size auto
+          }
+          output size fill
+        }
+      }
+    }
+    frame size 32% bg panel border line pad 1 {
+      column size fill gap 0 {
+        row size 1 gap 1 {
+          label text "分布" family mono font 10 color muted size fill
+          label dyn chartmeta family mono font 9 color dim align right size auto
+        }
+        chart size fill
+        rule size 1
+        bins size 6
+      }
+    }
+  }
+}
+
+// 视图二：分布图放大，左边是图，右边是统计量与说明。
+sample view distribution title "分布" {
+  row size fill pad 1 gap 1 {
+    column size fill gap 1 {
+      frame size fill bg panel border line pad 1 {
+        column size fill gap 0 {
+          row size 1 gap 1 {
+            label text "抽样分布" family mono font 10 color muted size fill
+            label dyn chartmeta family mono font 9 color dim align right size auto
+          }
+          chart size fill
+        }
+      }
+      frame size 8 bg panel border line pad 1 {
+        column size fill gap 0 {
+          label text "分箱明细" family mono font 10 color muted size auto
+          bins size fill
+        }
+      }
+    }
+    frame size 26% bg panel border line pad 1 {
+      column size fill gap 0 {
+        label text "统计量" family mono font 10 color muted size auto
+        chips size 3
+        rule size 1
+        label text "抽样计划" family mono font 10 color muted size auto
+        label dyn seed family mono font 9 color dim size auto
+        label dyn example family mono font 9 color dim size auto
+        label dyn mode family mono font 9 color dim size auto
+        label dyn health family mono font 9 color mint size auto
+        rule size 1
+        label text "一次运行是程序与" family mono font 9 color dim size auto
+        label text "种子的纯函数：同样" family mono font 9 color dim size auto
+        label text "源码和种子，得到同" family mono font 9 color dim size auto
+        label text "样的数字。" family mono font 9 color dim size auto
+        spacer size fill
+        row size 1 gap 1 {
+          button text "▶ 运行" action run tone primary size fill
+          button text "清空" action clear size 6
+        }
+      }
+    }
+  }
+}
+
+// 视图三：AetherUI 文档本身。右边列出语法要点。
+sample view dsl title "界面语言" {
+  row size fill pad 1 gap 1 {
+    frame size fill bg panel border line pad 1 {
+      column size fill gap 0 {
+        row size 1 gap 1 {
+          label text "AETHER-OBSERVATORY.AETUI" family mono font 9 color muted size fill
+          label dyn dslmeta family mono font 9 color dim align right size auto
+        }
+        dsl size fill
+      }
+    }
+    frame size 28% bg panel border line pad 1 {
+      column size fill gap 0 {
+        label text "语法" family mono font 10 color muted size auto
+        rule size 1
+        label text "aether-ui 1" family mono font 9 color dim size auto
+        label text "meta \"标题\" 列 行" family mono font 9 color dim size auto
+        label text "theme { 名称 #hex }" family mono font 9 color dim size auto
+        label text "chrome { 节点 }" family mono font 9 color dim size auto
+        label text "sample view id" family mono font 9 color pink size auto
+        label text "title \"标题\" { }" family mono font 9 color dim size auto
+        label text "节点" family mono font 10 color muted size auto
+        rule size 1
+        label text "column row frame" family mono font 9 color mint size auto
+        label text "label button nav" family mono font 9 color mint size auto
+        label text "lights tabs address" family mono font 9 color mint size auto
+        label text "lamp list editor" family mono font 9 color mint size auto
+        label text "chart chips output" family mono font 9 color mint size auto
+        label text "bins dsl spacer" family mono font 9 color mint size auto
+        label text "属性" family mono font 10 color muted size auto
+        rule size 1
+        label text "size fill|auto|26|28%" family mono font 9 color dim size auto
+        label text "grow pad gap w h" family mono font 9 color dim size auto
+        label text "bg border radius color" family mono font 9 color dim size auto
+        label text "font family tracking" family mono font 9 color dim size auto
+        label text "text dyn action tone" family mono font 9 color dim size auto
+        spacer size fill
+        label text "文件位置" family mono font 10 color muted size auto
+        label dyn uipath family mono font 9 color amber size auto
+      }
+    }
+  }
+}
+
+// 视图四：键盘与命令帮助。
+sample view help title "帮助" {
+  row size fill pad 1 gap 1 {
+    frame size fill bg panel border line pad 1 {
+      column size fill gap 0 {
+        label text "键盘" family mono font 10 color muted size auto
+        rule size 1
+        label text "Ctrl-R      运行当前程序" family mono font 10 color dim size auto
+        label text "Ctrl-E      进入或离开编辑" family mono font 10 color dim size auto
+        label text "Ctrl-O      切换焦点到输出" family mono font 10 color dim size auto
+        label text "Ctrl-C      中断正在运行的抽样" family mono font 10 color dim size auto
+        label text "Tab / 1-4   切换视图" family mono font 10 color dim size auto
+        label text "PgUp PgDn   滚动输出、源码或图表" family mono font 10 color dim size auto
+        label text "[ ]         上一个 / 下一个内置示例" family mono font 10 color dim size auto
+        label text "c           清空输出与图表" family mono font 10 color dim size auto
+        label text ":           打开命令行" family mono font 10 color dim size auto
+        label text "q           退出浏览器" family mono font 10 color dim size auto
+        spacer size fill
+        label text "命令" family mono font 10 color muted size auto
+        rule size 1
+        label text ":run              运行编辑器里的程序" family mono font 10 color dim size auto
+        label text ":open <文件.aet>  打开程序文件" family mono font 10 color dim size auto
+        label text ":ui <文件.aetui>  换一份界面描述" family mono font 10 color dim size auto
+        label text ":view <编号>      跳到某个视图" family mono font 10 color dim size auto
+        label text ":keys             列出快捷键" family mono font 10 color dim size auto
+        label text ":quit             退出" family mono font 10 color dim size auto
+      }
+    }
+    frame size 30% bg panel border line pad 1 {
+      column size fill gap 0 {
+        label text "关于" family mono font 10 color muted size auto
+        rule size 1
+        label text "Aether 2.0" family mono font 10 color star size auto
+        label text "概率抽样语言" family mono font 10 color dim size auto
+        spacer size 1
+        label text "解释器：C11，单文件" family mono font 9 color dim size auto
+        label text "界面：AetherUI 1" family mono font 9 color dim size auto
+        label text "渲染：终端字符格" family mono font 9 color dim size auto
+        label text "依赖：libc、libm、termios" family mono font 9 color dim size auto
+        spacer size fill
+        label text "没有 HTML" family mono font 9 color mint size auto
+        label text "没有 JavaScript" family mono font 9 color mint size auto
+        label text "没有 WebView" family mono font 9 color mint size auto
+        label text "没有第三方包" family mono font 9 color mint size auto
+      }
+    }
+  }
+}

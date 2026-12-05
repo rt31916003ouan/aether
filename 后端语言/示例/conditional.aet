@@ -1,0 +1,12 @@
+# 条件筛选：只保留小于 0.3 的均匀抽样。
+seed 11
+
+sample 800 {
+  let x = uniform(0, 1)
+  if x < 0.3 {
+    tally x
+  }
+}
+
+show mean
+show histogram(8)

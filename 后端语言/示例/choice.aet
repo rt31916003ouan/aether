@@ -1,0 +1,10 @@
+# 类别抽样：从三个天气里等概率取一个，共 500 次。
+seed 3
+
+let outcomes = ["晴", "雨", "雪"]
+
+sample 500 {
+  tally choice(outcomes)
+}
+
+show count

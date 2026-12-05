@@ -1,0 +1,66 @@
+// 最小 AetherUI 文档：两个视图、一个顶部框架、几个面板。
+// 用校验器检查：
+//   aetui-check minimal.aetui
+// 用浏览器打开：
+//   aether-browser minimal.aetui
+
+aether-ui 1
+meta "AetherUI 最小示例" 80 24
+
+theme {
+  void  #101018
+  panel #1c1c28
+  line  #3a3a50
+  star  #eeeeee
+  mint  #5ef2c2
+  dim   #8a8aa0
+}
+
+chrome {
+  row size 1 pad 0 1 bg panel {
+    lights size auto
+    label text "AETHER" color mint size auto
+    spacer size fill
+    label dyn winstate color dim align right size auto
+  }
+  row size 1 pad 0 1 bg panel {
+    tabs size fill
+  }
+}
+
+sample view hello title "你好" {
+  row size fill pad 1 gap 1 {
+    frame size 24 bg panel border line pad 1 {
+      column size fill gap 1 {
+        label text "说明" color dim size auto
+        rule size 1
+        label text "AetherUI 只有" color star size auto
+        label text "行列、边框和文字。" color star size auto
+        spacer size fill
+        label text "Ctrl-R 运行" color mint size auto
+      }
+    }
+    frame size fill bg panel border line pad 1 {
+      column size fill gap 0 {
+        label text "AETHER" color mint size auto
+        label text "随机试验的描述语言" color dim size auto
+        rule size 1
+        label text "seed 42" color star size auto
+        label text "sample 1000 { tally ... }" color star size auto
+        label text "show mean" color star size auto
+        spacer size fill
+        button text "运行" action run tone primary size 3
+      }
+    }
+  }
+}
+
+sample view about title "关于" {
+  column size fill pad 2 {
+    label text "AetherUI 1" color mint size auto
+    label text "终端界面描述语言" color star size auto
+    rule size 1
+    label text "没有 HTML、CSS、JavaScript。" color dim size auto
+    label text "没有 WebView。" color dim size auto
+  }
+}

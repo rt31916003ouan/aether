@@ -1,0 +1,11 @@
+# 抛硬币：1000 次伯努利试验。
+seed 42
+
+sample 1000 {
+  tally bernoulli(0.5)
+}
+
+show mean
+show stddev
+show count
+show histogram(2)

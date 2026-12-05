@@ -1,0 +1,109 @@
+// 双栏布局示例：左边导航，右边内容；第三个视图演示嵌套 frame。
+// 尺寸单位是字符格，不是像素。
+
+aether-ui 1
+meta "双栏示例" 90 28
+
+theme {
+  void  #0b0b12
+  panel #171722
+  panel2 #202030
+  line  #34344a
+  star  #f0f0f5
+  muted #9a9ab0
+  mint  #6ee7c8
+  amber #f0c060
+}
+
+chrome {
+  row size 1 pad 0 1 bg panel2 {
+    label text "双栏示例" color star size auto
+    spacer size fill
+    label text "AetherUI" color muted align right size auto
+  }
+  row size 1 pad 0 1 bg panel2 {
+    tabs size fill
+  }
+}
+
+sample view list title "目录" {
+  row size fill pad 1 gap 1 {
+    frame size 26 bg panel border line pad 1 {
+      column size fill gap 0 {
+        label text "章节" color muted size auto
+        rule size 1
+        label text "一、布局" color mint size auto
+        label text "二、颜色" color star size auto
+        label text "三、组件" color star size auto
+        spacer size fill
+        label text "↑↓ 选择" color muted size auto
+      }
+    }
+    frame size fill bg panel border line pad 1 {
+      column size fill gap 1 {
+        label text "一、布局" color mint size auto
+        rule size 1
+        label text "row 从左到右。" color star size auto
+        label text "column 从上到下。" color star size auto
+        label text "frame 是带边框的 column。" color star size auto
+        spacer size 1
+        label text "size 可以是固定格数、百分比、fill 或 auto。" color muted size auto
+        spacer size fill
+        label text "右边留白由 spacer size fill 吸收。" color amber size auto
+      }
+    }
+  }
+}
+
+sample view colors title "颜色" {
+  row size fill pad 1 gap 1 {
+    frame size 40% bg panel border line pad 1 {
+      column size fill gap 1 {
+        label text "命名颜色" color muted size auto
+        rule size 1
+        label text "mint  #6ee7c8" color mint size auto
+        label text "amber #f0c060" color amber size auto
+        label text "muted #9a9ab0" color muted size auto
+        label text "star  #f0f0f5" color star size auto
+      }
+    }
+    frame size fill bg panel border line pad 1 {
+      column size fill gap 1 {
+        label text "直接写十六进制也可以" color muted size auto
+        rule size 1
+        label text "#ff6b6b" color #ff6b6b size auto
+        label text "#6bcbff" color #6bcbff size auto
+        label text "#b48cff" color #b48cff size auto
+        spacer size fill
+        label text "颜色只影响字符前景/背景。" color muted size auto
+      }
+    }
+  }
+}
+
+sample view nested title "嵌套" {
+  column size fill pad 2 gap 1 {
+    label text "frame 里再放 frame" color mint size auto
+    rule size 1
+    frame size fill bg panel border line pad 1 {
+      row size fill gap 1 {
+        frame size fill bg panel2 border line pad 1 {
+          column size fill gap 0 {
+            label text "左" color star size auto
+            spacer size fill
+            label text "第一层" color muted size auto
+          }
+        }
+        frame size fill bg panel2 border line pad 1 {
+          column size fill gap 0 {
+            label text "右" color star size auto
+            spacer size fill
+            frame size 6 bg panel border line pad 1 {
+              label text "第二层" color mint size auto
+            }
+          }
+        }
+      }
+    }
+  }
+}

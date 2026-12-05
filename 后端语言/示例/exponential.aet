@@ -1,0 +1,10 @@
+# 指数分布：lambda = 1.5 的到达间隔，共 4000 次。
+seed 2024
+
+sample 4000 {
+  tally exponential(1.5)
+}
+
+show mean
+show stddev
+show histogram(12)
